@@ -46,7 +46,8 @@ UNSOLVED_ROOT = REPO_ROOT / "benchmark" / "unsolved"
 # ---------------------------------------------------------------------------
 
 def _load(path: Path) -> list[dict]:
-    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return [json.loads(line) for line in lines if line.strip()]
 
 
 def load_records(area: str = "all") -> list[tuple[dict, Path]]:
@@ -382,7 +383,7 @@ def cmd_cat(args) -> None:
         print(f"Error: file not found on disk: {path}", file=sys.stderr)
         sys.exit(1)
 
-    text = path.read_text().strip()
+    text = path.read_text(encoding="utf-8").strip()
 
     if not args.raw:
         area = _area_label(root)
@@ -423,7 +424,7 @@ def cmd_plain(args) -> None:
         print(f"Error: plaintext file not found on disk: {path}", file=sys.stderr)
         sys.exit(1)
 
-    text = path.read_text().strip()
+    text = path.read_text(encoding="utf-8").strip()
 
     if not args.raw:
         print(f"\n── {rec['id']}  [plaintext] ──")
@@ -469,7 +470,7 @@ def cmd_diff(args) -> None:
             sys.exit(1)
 
     # Parse canonical transcription into words (split on | boundaries)
-    canon_raw = canon_path.read_text().strip()
+    canon_raw = canon_path.read_text(encoding="utf-8").strip()
     # The canonical format uses | as word separator; tokens within a word are space-separated
     # Flatten to a list of "words" where each word is a list of tokens
     cipher_words = []
@@ -479,7 +480,7 @@ def cmd_diff(args) -> None:
             cipher_words.append(tokens)
 
     # Parse plaintext into words
-    plain_raw = plain_path.read_text().strip()
+    plain_raw = plain_path.read_text(encoding="utf-8").strip()
     # Normalize punctuation and split
     import re
     plain_words = re.findall(r"\S+", plain_raw)
